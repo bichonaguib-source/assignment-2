@@ -1,0 +1,22 @@
+ Assignment 2
+Student: Bichoy Naguib
+
+1) process_creation.c and fork()
+The fork() system call creates a child process by duplicating the calling process. After fork(), both the parent and child continue executing from the next statement. fork() returns 0 in the child, a positive child PID in the parent, and -1 if creation fails. The program prints each process's own PID using getpid(). The order of the two output lines may vary.
+
+2) file1.c and file2.c
+file1.c defines the hello() function, and file2.c declares and calls it from main(). GCC compiles and links both source files into one executable:
+    gcc file1.c file2.c -o output_program
+The executable contains the built version of the function. Editing file1.c does not change an already-built executable; compile/link it again to include the changes.
+
+3) simple_program.c and ldd
+simple_program.c prints one line. The ldd command displays the shared libraries that the executable depends on, such as the C standard library (libc) and the dynamic loader. The vDSO may also appear; it is a kernel-provided virtual shared object used for certain system calls and functions.
+
+4) Makefile
+The Makefile defines build rules for all three executable programs. Running make builds the targets, while make clean removes the generated executables. The all target builds the three programs.
+
+5) Linker
+The linker combines object files and resolves references between them, such as the call to hello() in file2.c and its definition in file1.c. GCC invokes the linker as part of building the executable.
+
+6) Loader
+The program loader prepares an executable to run, maps it and its required shared libraries into memory, and transfers control to the program's entry point.
