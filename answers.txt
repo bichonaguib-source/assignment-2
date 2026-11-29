@@ -1,4 +1,4 @@
-CSE233 - Assignment 2
+ Assignment 2
 Student: Bichoy Naguib
 
 1) process_creation.c and fork()
